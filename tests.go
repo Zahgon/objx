@@ -4,14 +4,7 @@ package objx
 // or not.
 //
 // If m is nil, Has will always return false.
-func (m Map) Has(selector string) bool {
-	if m == nil {
-		return false
-	}
-	return !m.Get(selector).IsNil()
-}
+func (m Map) Has(selector string) bool { _ = "STUB: not implemented"; return false }
 
 // IsNil gets whether the data is nil or not.
-func (v *Value) IsNil() bool {
-	return v == nil || v.data == nil
-}
+func (v *Value) IsNil() bool { _ = "STUB: not implemented"; return false }

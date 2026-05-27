@@ -1,14 +1,5 @@
 package objx
 
-import (
-	"encoding/base64"
-	"encoding/json"
-	"errors"
-	"io/ioutil"
-	"net/url"
-	"strings"
-)
-
 // MSIConvertable is an interface that defines methods for converting your
 // custom types to a map[string]interface{} representation.
 type MSIConvertable interface {
@@ -22,9 +13,7 @@ type MSIConvertable interface {
 type Map map[string]interface{}
 
 // Value returns the internal value instance
-func (m Map) Value() *Value {
-	return &Value{data: m}
-}
+func (m Map) Value() *Value { _ = "STUB: not implemented"; return nil }
 
 // Nil represents a nil Map.
 var Nil = New(nil)
@@ -32,16 +21,7 @@ var Nil = New(nil)
 // New creates a new Map containing the map[string]interface{} in the data argument.
 // If the data argument is not a map[string]interface, New attempts to call the
 // MSI() method on the MSIConvertable interface to create one.
-func New(data interface{}) Map {
-	if _, ok := data.(map[string]interface{}); !ok {
-		if converter, ok := data.(MSIConvertable); ok {
-			data = converter.MSI()
-		} else {
-			return nil
-		}
-	}
-	return Map(data.(map[string]interface{}))
-}
+func New(data interface{}) Map { _ = "STUB: not implemented"; return *new(Map) }
 
 // MSI creates a map[string]interface{} and puts it inside a new Map.
 //
@@ -57,25 +37,9 @@ func New(data interface{}) Map {
 //
 //	// creates an Map equivalent to
 //	m := objx.Map{"name": "Mat", "age": 29, "subobj": objx.Map{"active": true}}
-func MSI(keyAndValuePairs ...interface{}) Map {
-	newMap := Map{}
-	keyAndValuePairsLen := len(keyAndValuePairs)
-	if keyAndValuePairsLen%2 != 0 {
-		return nil
-	}
-	for i := 0; i < keyAndValuePairsLen; i = i + 2 {
-		key := keyAndValuePairs[i]
-		value := keyAndValuePairs[i+1]
+func MSI(keyAndValuePairs ...interface{}) Map { _ = "STUB: not implemented"; return *new(Map) }
 
-		// make sure the key is a string
-		keyString, keyStringOK := key.(string)
-		if !keyStringOK {
-			return nil
-		}
-		newMap[keyString] = value
-	}
-	return newMap
-}
+// make sure the key is a string
 
 // ****** Conversion Constructors
 
@@ -83,92 +47,45 @@ func MSI(keyAndValuePairs ...interface{}) Map {
 // jsonString.
 //
 // Panics if the JSON is invalid.
-func MustFromJSON(jsonString string) Map {
-	o, err := FromJSON(jsonString)
-	if err != nil {
-		panic("objx: MustFromJSON failed with error: " + err.Error())
-	}
-	return o
-}
+func MustFromJSON(jsonString string) Map { _ = "STUB: not implemented"; return *new(Map) }
 
 // MustFromJSONSlice creates a new slice of Map containing the data specified in the
 // jsonString. Works with jsons with a top level array
 //
 // Panics if the JSON is invalid.
-func MustFromJSONSlice(jsonString string) []Map {
-	slice, err := FromJSONSlice(jsonString)
-	if err != nil {
-		panic("objx: MustFromJSONSlice failed with error: " + err.Error())
-	}
-	return slice
-}
+func MustFromJSONSlice(jsonString string) []Map { _ = "STUB: not implemented"; return nil }
 
 // FromJSON creates a new Map containing the data specified in the
 // jsonString.
 //
 // Returns an error if the JSON is invalid.
-func FromJSON(jsonString string) (Map, error) {
-	var m Map
-	err := json.Unmarshal([]byte(jsonString), &m)
-	if err != nil {
-		return Nil, err
-	}
-	return m, nil
-}
+func FromJSON(jsonString string) (Map, error) { _ = "STUB: not implemented"; return *new(Map), nil }
 
 // FromJSONSlice creates a new slice of Map containing the data specified in the
 // jsonString. Works with jsons with a top level array
 //
 // Returns an error if the JSON is invalid.
-func FromJSONSlice(jsonString string) ([]Map, error) {
-	var slice []Map
-	err := json.Unmarshal([]byte(jsonString), &slice)
-	if err != nil {
-		return nil, err
-	}
-	return slice, nil
-}
+func FromJSONSlice(jsonString string) ([]Map, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // FromBase64 creates a new Obj containing the data specified
 // in the Base64 string.
 //
 // The string is an encoded JSON string returned by Base64
-func FromBase64(base64String string) (Map, error) {
-	decoder := base64.NewDecoder(base64.StdEncoding, strings.NewReader(base64String))
-	decoded, err := ioutil.ReadAll(decoder)
-	if err != nil {
-		return nil, err
-	}
-	return FromJSON(string(decoded))
-}
+func FromBase64(base64String string) (Map, error) { _ = "STUB: not implemented"; return *new(Map), nil }
 
 // MustFromBase64 creates a new Obj containing the data specified
 // in the Base64 string and panics if there is an error.
 //
 // The string is an encoded JSON string returned by Base64
-func MustFromBase64(base64String string) Map {
-	result, err := FromBase64(base64String)
-	if err != nil {
-		panic("objx: MustFromBase64 failed with error: " + err.Error())
-	}
-	return result
-}
+func MustFromBase64(base64String string) Map { _ = "STUB: not implemented"; return *new(Map) }
 
 // FromSignedBase64 creates a new Obj containing the data specified
 // in the Base64 string.
 //
 // The string is an encoded JSON string returned by SignedBase64
 func FromSignedBase64(base64String, key string) (Map, error) {
-	parts := strings.Split(base64String, SignatureSeparator)
-	if len(parts) != 2 {
-		return nil, errors.New("objx: Signed base64 string is malformed")
-	}
-
-	sig := HashWithKey(parts[0], key)
-	if parts[1] != sig {
-		return nil, errors.New("objx: Signature for base64 data does not match")
-	}
-	return FromBase64(parts[0])
+	_ = "STUB: not implemented"
+	return *new(Map), nil
 }
 
 // MustFromSignedBase64 creates a new Obj containing the data specified
@@ -176,28 +93,15 @@ func FromSignedBase64(base64String, key string) (Map, error) {
 //
 // The string is an encoded JSON string returned by Base64
 func MustFromSignedBase64(base64String, key string) Map {
-	result, err := FromSignedBase64(base64String, key)
-	if err != nil {
-		panic("objx: MustFromSignedBase64 failed with error: " + err.Error())
-	}
-	return result
+	_ = "STUB: not implemented"
+	return *new(Map)
 }
 
 // FromURLQuery generates a new Obj by parsing the specified
 // query.
 //
 // For queries with multiple values, the first value is selected.
-func FromURLQuery(query string) (Map, error) {
-	vals, err := url.ParseQuery(query)
-	if err != nil {
-		return nil, err
-	}
-	m := Map{}
-	for k, vals := range vals {
-		m[k] = vals[0]
-	}
-	return m, nil
-}
+func FromURLQuery(query string) (Map, error) { _ = "STUB: not implemented"; return *new(Map), nil }
 
 // MustFromURLQuery generates a new Obj by parsing the specified
 // query.
@@ -205,10 +109,4 @@ func FromURLQuery(query string) (Map, error) {
 // For queries with multiple values, the first value is selected.
 //
 // Panics if it encounters an error
-func MustFromURLQuery(query string) Map {
-	o, err := FromURLQuery(query)
-	if err != nil {
-		panic("objx: MustFromURLQuery failed with error: " + err.Error())
-	}
-	return o
-}
+func MustFromURLQuery(query string) Map { _ = "STUB: not implemented"; return *new(Map) }
